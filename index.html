@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Bouquet For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── CURSOR EFFECTS ──────────────────────── -->
+<div id="cursor-glow"></div>
+
+<!-- ─── SCENE DOTS ──────────────────────────── -->
+<div id="dots"></div>
+
+<!-- ══════════════════════════════════════════
+     SCENE 1: VINTAGE ENVELOPE
+══════════════════════════════════════════ -->
+<div id="s1" class="scene active">
+  <div id="s1-noise"></div>
+  <div id="s1-glow"></div>
+  <div id="s1-shimmer"></div>
+  <div id="s1-label">A letter arrives for you</div>
+  <div id="s1-from">By Hand · With Love</div>
+  <div id="s1-stamp">🌸</div>
+  <div id="s1-particles"></div>
+
+  <div id="envelope-wrap">
+    <svg id="envelope-svg" width="340" height="240" viewBox="0 0 340 240" style="display:block">
+      <defs>
+        <linearGradient id="eBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8eed8"/><stop offset="100%" stop-color="#e8d4b0"/></linearGradient>
+        <linearGradient id="eInner" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0e4c8"/><stop offset="100%" stop-color="#e0d0a8"/></linearGradient>
+        <linearGradient id="eFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8d8b8"/><stop offset="100%" stop-color="#d8c898"/></linearGradient>
+      </defs>
+      <rect x="4" y="40" width="332" height="196" rx="6" fill="url(#eBody)" stroke="#c8a878" stroke-width="1.5"/>
+      <path d="M 4 40 L 130 120 L 4 236" fill="url(#eInner)" stroke="#c8a878" stroke-width=".8" opacity=".6"/>
+      <path d="M 336 40 L 210 120 L 336 236" fill="url(#eInner)" stroke="#c8a878" stroke-width=".8" opacity=".6"/>
+      <path d="M 4 40 L 170 148 L 336 40" fill="none" stroke="#c8a878" stroke-width="1" opacity=".5"/>
+      <g id="env-flap" style="transform-origin:170px 40px;transform-box:fill-box">
+        <path d="M 4 40 L 170 148 L 336 40 Z" fill="url(#eFlap)" stroke="#c8a878" stroke-width="1.5"/>
+      </g>
+      <circle cx="170" cy="152" r="16" fill="#c0392b" opacity=".85"/>
+      <text x="170" y="158" text-anchor="middle" font-size="14" fill="rgba(255,240,220,.9)">♥</text>
+      <text x="170" y="195" text-anchor="middle" font-size="9" fill="rgba(140,100,60,.5)" font-family="'Crimson Text',serif" letter-spacing="2">WITH LOVE</text>
+      <path d="M 30 60 Q 35 50 45 60 Q 50 50 55 60" fill="none" stroke="rgba(160,120,70,.3)" stroke-width="1.5"/>
+      <path d="M 40 52 Q 42 45 50 50 Q 48 55 40 52" fill="rgba(180,140,80,.2)"/>
+      <path d="M 285 70 Q 290 60 300 70 Q 305 60 310 70" fill="none" stroke="rgba(160,120,70,.3)" stroke-width="1.5"/>
+    </svg>
+    <div id="letter">
+      <h4>My Dearest,</h4>
+      <p id="letter-text"></p>
+      <div class="sig">— Akhil ♡</div>
+    </div>
+  </div>
+
+  <div id="s1-hint">
+    <span>✦</span>
+    <span>Tap to open</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCENE 2: FLOWER BLOOM
+══════════════════════════════════════════ -->
+<div id="s2" class="scene">
+  <canvas id="bloom-canvas"></canvas>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCENE 3: PASSWORD
+══════════════════════════════════════════ -->
+<div id="s3" class="scene">
+  <div id="s3-glow"></div>
+  <div id="s3-stars"></div>
+  <div id="s3-clouds"></div>
+  <div id="s3-moon">
+    <svg width="70" height="70" viewBox="0 0 70 70">
+      <defs><radialGradient id="moonG" cx="40%" cy="40%"><stop offset="0%" stop-color="#fff8e1"/><stop offset="100%" stop-color="#ffe0a0"/></radialGradient></defs>
+      <circle cx="35" cy="35" r="28" fill="url(#moonG)" opacity=".95"/>
+      <circle cx="48" cy="25" r="22" fill="#c8d8f0"/>
+    </svg>
+  </div>
+  <div id="s3-flowers"></div>
+  <div id="s3-inner">
+    <div id="lock-wrap">
+      <svg id="lock-svg" width="80" height="90" viewBox="0 0 80 90">
+        <defs><linearGradient id="lockG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f9b8c8"/><stop offset="100%" stop-color="#e87898"/></linearGradient></defs>
+        <path id="lock-shackle" d="M 20 38 L 20 22 Q 20 10 40 10 Q 60 10 60 22 L 60 38" fill="none" stroke="url(#lockG)" stroke-width="6" stroke-linecap="round"/>
+        <rect id="lock-body" x="12" y="36" width="56" height="46" rx="10" fill="url(#lockG)"/>
+        <circle cx="40" cy="58" r="8" fill="rgba(255,255,255,.4)"/>
+        <text x="40" y="63" text-anchor="middle" font-size="14" fill="white">♡</text>
+      </svg>
+    </div>
+    <div id="s3-title">Enter the secret key</div>
+    <div id="s3-hint">hint: a special date (DDMM)</div>
+    <div id="pin-dots">
+      <div class="pin-dot" data-i="0"></div>
+      <div class="pin-dot" data-i="1"></div>
+      <div class="pin-dot" data-i="2"></div>
+      <div class="pin-dot" data-i="3"></div>
+    </div>
+    <div id="pin-pad">
+      <button class="pin-btn" data-k="1">1</button>
+      <button class="pin-btn" data-k="2">2</button>
+      <button class="pin-btn" data-k="3">3</button>
+      <button class="pin-btn" data-k="4">4</button>
+      <button class="pin-btn" data-k="5">5</button>
+      <button class="pin-btn" data-k="6">6</button>
+      <button class="pin-btn" data-k="7">7</button>
+      <button class="pin-btn" data-k="8">8</button>
+      <button class="pin-btn" data-k="9">9</button>
+      <button class="pin-btn" data-k="flower">✿</button>
+      <button class="pin-btn" data-k="0">0</button>
+      <button class="pin-btn" data-k="back">⌫</button>
+    </div>
+  </div>
+  <div id="s3-unlock-fx"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCENE 4: SCRAPBOOK
+══════════════════════════════════════════ -->
+<div id="s4" class="scene">
+  <div id="s4-grid"></div>
+  <div id="s4-vignette"></div>
+  <div id="s4-items"></div>
+  <button id="s4-next">there's more waiting for you →</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCENE 5: MEMORY WALL
+══════════════════════════════════════════ -->
+<div id="s5" class="scene">
+  <div id="s5-grid"></div>
+  <div id="s5-vignette"></div>
+  <svg id="lights-svg" height="60" viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0,8 Q300,28 600,8 Q900,28 1200,8" fill="none" stroke="#c8a060" stroke-width="1.5" opacity=".6"/>
+    <g id="lights-bulbs"></g>
+  </svg>
+  <div id="s5-items"></div>
+  <button id="s5-next">one last surprise →</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCENE 6: GIFT REVEAL
+══════════════════════════════════════════ -->
+<div id="s6" class="scene">
+  <div id="s6-glow"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="s6-hearts"></div>
+  <div id="s6-decos-wrap"></div>
+  <div id="s6-title">
+    <h2>The Grand Finale</h2>
+    <p id="s6-subtitle">tap the gift to open ♡</p>
+  </div>
+  <div id="gift-float-anim">
+    <div id="gift-wrap">
+      <div id="gift-lid"></div>
+      <div id="gift-box">🎁</div>
+      <div id="gift-ribbons"></div>
+    </div>
+  </div>
+  <div id="s6-message">
+    <div class="m-heart">💕</div>
+    <div class="m-title">Happy Birthday, My Love ❤️.</div>
+    <div class="m-body">Happy Birthday to the most beautiful person in my life.
+
+Even though miles separate us today, not a single day goes by without you being in my thoughts. Distance has only made me realize how deeply I love and appreciate you. I wish I could be there to hold your hand, make you smile, and celebrate your special day together. You are my happiness,my comfort,no matter how much the distance is between is i will keep loveing u.
+
+Happy Birthday again love,can't wait for the day we celebrate your birthday together.
+I love you 💗 
+</div>
+    <div class="m-sig">— Always &amp; forever, yours ♡
+    </div>
+    <button id="s6-restart">start over ↺</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
